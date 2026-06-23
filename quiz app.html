@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizMaster | Ultimate Knowledge Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ========== ANIMATED LIQUID BACKGROUND ========== */
+    .liquid-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 25%, #0a0a2a 50%, #001a1a 75%, #0a0a0a 100%);
+    }
+
+    /* Animated Blobs */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: 0.4;
+      animation: floatBlob 15s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    .blob-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #ff00ff, #ff2e63);
+      top: -200px;
+      right: -150px;
+      animation-delay: 0s;
+    }
+
+    .blob-2 {
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, #00ffff, #00ff88);
+      bottom: -150px;
+      left: -150px;
+      animation-delay: 3s;
+    }
+
+    .blob-3 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #ffd700, #ff8c42);
+      top: 40%;
+      left: 30%;
+      animation-delay: 6s;
+      opacity: 0.25;
+    }
+
+    .blob-4 {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, #7c3aed, #a855f7);
+      bottom: 20%;
+      right: 10%;
+      animation-delay: 2s;
+    }
+
+    .blob-5 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #00ff88, #00ffff);
+      top: 15%;
+      right: 25%;
+      animation-delay: 8s;
+      opacity: 0.3;
+    }
+
+    @keyframes floatBlob {
+      0%, 100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        border-radius: 50% 50% 50% 50%;
+      }
+      25% {
+        transform: translate(50px, -30px) scale(1.1) rotate(5deg);
+        border-radius: 60% 40% 50% 50%;
+      }
+      50% {
+        transform: translate(-40px, 40px) scale(0.9) rotate(-5deg);
+        border-radius: 40% 60% 50% 50%;
+      }
+      75% {
+        transform: translate(30px, -20px) scale(1.05) rotate(3deg);
+        border-radius: 50% 40% 60% 50%;
+      }
+    }
+
+    /* Animated Waves */
+    .waves {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 200px;
+      z-index: -1;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(0,255,255,0.3)" fill-opacity="1" d="M0,192L48,197.3C96,203,192,213,288,208C384,203,480,181,576,186.7C672,192,768,224,864,229.3C960,235,1056,213,1152,192C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x;
+      background-size: cover;
+      animation: waveMove 8s linear infinite;
+    }
+
+    .wave2 {
+      bottom: 20px;
+      height: 80px;
+      opacity: 0.5;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,0,255,0.3)" fill-opacity="1" d="M0,256L48,240C96,224,192,192,288,186.7C384,181,480,203,576,213.3C672,224,768,224,864,208C960,192,1056,160,1152,160C1248,160,1344,192,1392,208L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') repeat-x;
+      background-size: cover;
+      animation: waveMove 12s linear infinite reverse;
+    }
+
+    @keyframes waveMove {
+      0% { background-position-x: 0; }
+      100% { background-position-x: 1440px; }
+    }
+
+    /* Animated Grid */
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: -1;
+      animation: gridMove 20s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    /* Floating Particles */
+    .particle-field {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: radial-gradient(circle, #00ffff, #ff00ff);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particleFloat 8s linear infinite;
+    }
+
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.5; }
+      100% {
+        transform: translateY(-100vh) translateX(50px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Neon Lines Animation */
+    .neon-lines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .neon-line-h {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ff00ff, #00ffff, #ff00ff, transparent);
+      animation: lineMoveH 8s linear infinite;
+    }
+
+    .neon-line-v {
+      position: absolute;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, #ff00ff, #00ffff, #ff00ff, transparent);
+      animation: lineMoveV 10s linear infinite;
+    }
+
+    @keyframes lineMoveH {
+      0% { transform: translateX(-100%); opacity: 0; }
+      50% { opacity: 0.5; }
+      100% { transform: translateX(100%); opacity: 0; }
+    }
+
+    @keyframes lineMoveV {
+      0% { transform: translateY(-100%); opacity: 0; }
+      50% { opacity: 0.5; }
+      100% { transform: translateY(100%); opacity: 0; }
+    }
+
+    /* Main Container */
+    .quiz-container {
+      width: 100%;
+      max-width: 1000px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .quiz-card {
+      background: rgba(10, 10, 20, 0.65);
+      backdrop-filter: blur(15px);
+      border-radius: 48px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .quiz-card:hover {
+      box-shadow: 0 0 50px rgba(0, 255, 255, 0.2);
+      border-color: rgba(0, 255, 255, 0.5);
+    }
+
+    .quiz-header {
+      background: linear-gradient(135deg, rgba(255,0,255,0.2) 0%, rgba(0,255,255,0.1) 100%);
+      padding: 35px 40px;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+    }
+
+    .quiz-header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      font-family: 'Orbitron', monospace;
+      background: linear-gradient(135deg, #ff00ff, #00ffff, #ffd700);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(0,255,255,0.3);
+      animation: titleGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      0% { text-shadow: 0 0 10px rgba(0,255,255,0.3); }
+      100% { text-shadow: 0 0 30px rgba(255,0,255,0.5); }
+    }
+
+    .category-section {
+      padding: 50px 40px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+      text-align: center;
+      background: linear-gradient(135deg, #ff00ff, #00ffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: 'Orbitron', monospace;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .category-item {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      border-radius: 24px;
+      padding: 25px 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .category-item:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: #00ffff;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+    }
+
+    .category-icon { font-size: 3rem; margin-bottom: 15px; }
+    .category-item h3 { color: #00ffff; font-size: 1.2rem; margin-bottom: 5px; }
+    .category-item p { color: rgba(255,255,255,0.6); font-size: 0.8rem; }
+
+    .quiz-area {
+      padding: 40px;
+      display: none;
+      animation: neonSlideIn 0.5s ease;
+    }
+
+    @keyframes neonSlideIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .stat-item {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 10px 20px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+    }
+
+    .stat-icon { color: #00ffff; }
+    .stat-value { color: #fff; font-weight: 600; }
+
+    .timer-container {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 60px;
+      padding: 5px;
+      width: 130px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+    }
+
+    .timer-bar {
+      height: 8px;
+      background: linear-gradient(90deg, #00ffff, #ff00ff);
+      border-radius: 60px;
+      width: 100%;
+      transition: width 0.1s linear;
+    }
+
+    .timer-text {
+      text-align: center;
+      margin-top: 5px;
+      font-size: 0.75rem;
+      color: #00ffff;
+    }
+
+    .question-card {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 32px;
+      padding: 35px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+    }
+
+    .question-text {
+      font-size: 1.5rem;
+      color: #fff;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .options-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .option {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      border-radius: 20px;
+      padding: 18px 22px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .option:hover {
+      transform: translateX(10px);
+      border-color: #00ffff;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    }
+
+    .option-letter {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #ff00ff, #00ffff);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .option-text { flex: 1; color: #ccc; font-size: 1rem; }
+
+    .option.selected {
+      background: rgba(0, 255, 255, 0.15);
+      border-color: #00ffff;
+    }
+
+    .option.correct {
+      background: rgba(0, 255, 136, 0.15);
+      border-color: #00ff88;
+    }
+
+    .option.wrong {
+      background: rgba(255, 46, 99, 0.15);
+      border-color: #ff2e63;
+    }
+
+    .option.disabled { pointer-events: none; cursor: default; }
+
+    .nav-buttons-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      padding: 14px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #00ffff;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(0, 255, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px rgba(0,255,255,0.3);
+    }
+
+    .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .back-btn {
+      background: rgba(255, 46, 99, 0.2);
+      border: 1px solid rgba(255, 46, 99, 0.5);
+      color: #ff2e63;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 46, 99, 0.4);
+      box-shadow: 0 0 15px rgba(255, 46, 99, 0.3);
+    }
+
+    .next-button {
+      width: 100%;
+      background: linear-gradient(135deg, #ff00ff, #00ffff);
+      border: none;
+      padding: 18px;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: inherit;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .next-button:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 0 35px rgba(0,255,255,0.8);
+    }
+
+    .next-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .progress-section { margin-top: 25px; }
+    .progress-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.85rem; color: #00ffff; }
+    .progress-bar { height: 6px; background: rgba(0, 255, 255, 0.2); border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #ff00ff, #00ffff); width: 0%; transition: width 0.5s ease; }
+
+    .summary-section {
+      padding: 40px;
+      display: none;
+      animation: zoomIn 0.5s ease;
+    }
+
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .score-circle {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #ff00ff, #00ffff);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(0,255,255,0.5);
+    }
+
+    .score-percent { font-size: 2.8rem; font-weight: 800; color: #fff; }
+    .score-label { font-size: 0.8rem; color: rgba(255,255,255,0.8); }
+
+    .breakdown-title { color: #00ffff; font-size: 1.3rem; margin-bottom: 15px; }
+    .breakdown-list { max-height: 350px; overflow-y: auto; margin-bottom: 25px; }
+
+    .breakdown-item {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+    }
+
+    .breakdown-question { flex: 1; font-size: 0.9rem; color: #ccc; }
+
+    .breakdown-status {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .breakdown-status.correct { background: #00ff88; color: #000; }
+    .breakdown-status.wrong { background: #ff2e63; color: #fff; }
+
+    .action-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+
+    .action-btn {
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #00ffff;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .action-btn:hover {
+      background: linear-gradient(135deg, #ff00ff, #00ffff);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-header h1 { font-size: 1.5rem; }
+      .question-text { font-size: 1.1rem; }
+      .option { padding: 12px 16px; }
+      .option-text { font-size: 0.85rem; }
+      .category-grid { grid-template-columns: 1fr; }
+      .quiz-area, .category-section, .summary-section { padding: 25px; }
+      .nav-buttons-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANIMATED BACKGROUND ELEMENTS -->
+<div class="liquid-bg"></div>
+
+<!-- Floating Animated Blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+<div class="blob blob-4"></div>
+<div class="blob blob-5"></div>
+
+<!-- Animated Waves -->
+<div class="waves">
+  <div class="wave"></div>
+  <div class="wave wave2"></div>
+</div>
+
+<!-- Moving Grid -->
+<div class="grid-overlay"></div>
+
+<!-- Animated Neon Lines -->
+<div class="neon-lines">
+  <div class="neon-line-h" style="top: 20%;"></div>
+  <div class="neon-line-h" style="top: 50%; animation-delay: 3s;"></div>
+  <div class="neon-line-h" style="top: 80%; animation-delay: 6s;"></div>
+  <div class="neon-line-v" style="left: 20%;"></div>
+  <div class="neon-line-v" style="left: 50%; animation-delay: 4s;"></div>
+  <div class="neon-line-v" style="left: 80%; animation-delay: 7s;"></div>
+</div>
+
+<!-- Floating Particles -->
+<div class="particle-field" id="particleField"></div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div class="quiz-container">
+  <div class="quiz-card">
+    <div class="quiz-header">
+      <h1><i class="fas fa-brain"></i> QUIZ MASTER</h1>
+    </div>
+
+    <div id="categorySection" class="category-section">
+      <h2 class="section-title">⚡ SELECT CATEGORY ⚡</h2>
+      <div class="category-grid">
+        <div class="category-item" data-category="html">
+          <span class="category-icon">🌐</span>
+          <h3>HTML/CSS</h3>
+          <p>Web Development Basics</p>
+        </div>
+        <div class="category-item" data-category="javascript">
+          <span class="category-icon">⚡</span>
+          <h3>JAVASCRIPT</h3>
+          <p>JS Core Concepts</p>
+        </div>
+        <div class="category-item" data-category="python">
+          <span class="category-icon">🐍</span>
+          <h3>PYTHON</h3>
+          <p>Python Programming</p>
+        </div>
+        <div class="category-item" data-category="techhistory">
+          <span class="category-icon">💻</span>
+          <h3>TECH HISTORY</h3>
+          <p>Founders & Companies</p>
+        </div>
+        <div class="category-item" data-category="general">
+          <span class="category-icon">💡</span>
+          <h3>GENERAL</h3>
+          <p>World Facts & Trivia</p>
+        </div>
+        <div class="category-item" data-category="science">
+          <span class="category-icon">🔬</span>
+          <h3>SCIENCE</h3>
+          <p>Physics, Chem, Bio</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="quizArea" class="quiz-area">
+      <div class="stats-bar">
+        <div class="stat-item">
+          <i class="fas fa-question-circle stat-icon"></i>
+          <span class="stat-value" id="questionCounter">Q1/10</span>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-trophy stat-icon"></i>
+          <span class="stat-value" id="scoreDisplay">Score: 0</span>
+        </div>
+        <div class="timer-container">
+          <div class="timer-bar" id="timerBar"></div>
+          <div class="timer-text" id="timerText">15s left</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-text" id="questionText">Loading...</div>
+      </div>
+
+      <div class="options-container" id="optionsList"></div>
+
+      <div class="nav-buttons-row">
+        <button class="nav-btn" id="prevBtn"><i class="fas fa-arrow-left"></i> Previous</button>
+        <button class="nav-btn" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button>
+        <button class="nav-btn back-btn" id="exitToCategoriesBtn"><i class="fas fa-door-open"></i> Exit</button>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-info">
+          <span>⚡ PROGRESS</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="summarySection" class="summary-section">
+      <div class="score-card">
+        <div class="score-circle">
+          <div class="score-percent" id="scorePercent">0%</div>
+          <div class="score-label">YOUR SCORE</div>
+        </div>
+        <p id="scoreMessage" style="color:#00ffff; margin-top:10px;"></p>
+      </div>
+
+      <h3 class="breakdown-title"><i class="fas fa-list-check"></i> DETAILED BREAKDOWN</h3>
+      <div class="breakdown-list" id="breakdownList"></div>
+
+      <div class="action-buttons">
+        <button class="action-btn" id="retryBtn"><i class="fas fa-redo-alt"></i> RETRY</button>
+        <button class="action-btn" id="newCategoryBtn"><i class="fas fa-folder-open"></i> NEW CATEGORY</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Create floating particles
+  function createParticles() {
+    const particleField = document.getElementById('particleField');
+    for (let i = 0; i < 80; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 8 + 's';
+      particle.style.animationDuration = 6 + Math.random() * 6 + 's';
+      particle.style.width = (Math.random() * 4 + 2) + 'px';
+      particle.style.height = particle.style.width;
+      particleField.appendChild(particle);
+    }
+  }
+  createParticles();
+
+  // Quiz Data - All questions verified
+  const quizData = {
+    html: {
+      name: "HTML/CSS",
+      questions: [
+        { question: "What does HTML stand for?", options: ["Hyper Text Markup Language", "High Tech Modern Language", "Hyper Transfer Markup Language", "Home Tool Markup Language"], correct: 0 },
+        { question: "Which CSS property changes text color?", options: ["text-color", "color", "font-color", "text-style"], correct: 1 },
+        { question: "What does CSS stand for?", options: ["Creative Style Sheets", "Computer Style Sheets", "Cascading Style Sheets", "Colorful Style Sheets"], correct: 2 },
+        { question: "Which HTML tag is used to link an external CSS file?", options: ["&lt;css&gt;", "&lt;link&gt;", "&lt;style&gt;", "&lt;script&gt;"], correct: 1 },
+        { question: "Which HTML tag is used to create a hyperlink?", options: ["&lt;link&gt;", "&lt;a&gt;", "&lt;href&gt;", "&lt;url&gt;"], correct: 1 },
+        { question: "What is the correct CSS syntax to make text bold?", options: ["font-weight: bold", "text: bold", "font: bold", "weight: bold"], correct: 0 },
+        { question: "Which attribute specifies an image's alternative text?", options: ["title", "alt", "src", "href"], correct: 1 },
+        { question: "What does the 'div' tag create?", options: ["A division/section", "A link", "An image", "A list"], correct: 0 },
+        { question: "Which CSS property adds space inside an element?", options: ["margin", "spacing", "padding", "border"], correct: 2 },
+        { question: "What is the default position value in CSS?", options: ["absolute", "relative", "static", "fixed"], correct: 2 }
+      ]
+    },
+    javascript: {
+      name: "JAVASCRIPT",
+      questions: [
+        { question: "How do you write 'Hello World' in an alert box?", options: ["msg('Hello')", "alert('Hello')", "console.log('Hello')", "prompt('Hello')"], correct: 1 },
+        { question: "Which symbol is used for single-line comments in JavaScript?", options: ["<!-- -->", "//", "#", "/* */"], correct: 1 },
+        { question: "What does DOM stand for?", options: ["Document Object Model", "Data Object Model", "Document Oriented Model", "Dynamic Object Model"], correct: 0 },
+        { question: "Which method adds an element at the end of an array?", options: ["push()", "pop()", "shift()", "unshift()"], correct: 0 },
+        { question: "What is the correct syntax for an if statement?", options: ["if i = 5", "if i == 5", "if (i == 5)", "if i == 5 then"], correct: 2 },
+        { question: "What does '===' mean in JavaScript?", options: ["Assignment", "Equality without type conversion", "Strict equality (value + type)", "Greater than"], correct: 2 },
+        { question: "How do you declare a variable in JavaScript?", options: ["var", "let", "const", "All of the above"], correct: 3 },
+        { question: "What is the output of 'typeof null'?", options: ["null", "undefined", "object", "number"], correct: 2 },
+        { question: "Which company developed JavaScript?", options: ["Microsoft", "Netscape", "Google", "Apple"], correct: 1 },
+        { question: "What does JSON stand for?", options: ["JavaScript Object Notation", "Java Syntax Object Name", "JavaScript Online Notation", "Java Object Notation"], correct: 0 }
+      ]
+    },
+    python: {
+      name: "PYTHON",
+      questions: [
+        { question: "How do you create a function in Python?", options: ["function myFunction():", "def myFunction():", "create myFunction():", "new myFunction():"], correct: 1 },
+        { question: "Which operator is used for exponentiation?", options: ["^", "**", "//", "%"], correct: 1 },
+        { question: "What is the output of print(2 ** 3)?", options: ["6", "8", "9", "5"], correct: 1 },
+        { question: "Which of these is a valid Python list?", options: ["{1,2,3}", "[1,2,3]", "(1,2,3)", "<1,2,3>"], correct: 1 },
+        { question: "What does 'PEP' stand for?", options: ["Python Enhancement Proposal", "Python Execution Protocol", "Python Example Program", "Python Editor Package"], correct: 0 },
+        { question: "What is the correct file extension for Python?", options: [".pyth", ".pt", ".py", ".python"], correct: 2 },
+        { question: "Which keyword is used to define a class?", options: ["class", "def", "object", "struct"], correct: 0 },
+        { question: "What does the 'len()' function do?", options: ["Returns length", "Returns last element", "Creates a list", "Sorts data"], correct: 0 },
+        { question: "Who created Python?", options: ["Dennis Ritchie", "Guido van Rossum", "James Gosling", "Bjarne Stroustrup"], correct: 1 },
+        { question: "What is the output of print(type(10))?", options: ["&lt;class 'int'&gt;", "&lt;class 'float'&gt;", "&lt;class 'str'&gt;", "&lt;class 'list'&gt;"], correct: 0 }
+      ]
+    },
+    techhistory: {
+      name: "TECH HISTORY",
+      questions: [
+        { question: "Who is the founder of Microsoft?", options: ["Steve Jobs", "Bill Gates", "Mark Zuckerberg", "Jeff Bezos"], correct: 1 },
+        { question: "Who founded Apple Inc. along with Steve Wozniak?", options: ["Bill Gates", "Steve Jobs", "Elon Musk", "Larry Page"], correct: 1 },
+        { question: "Who created the Linux operating system?", options: ["Linus Torvalds", "Richard Stallman", "Dennis Ritchie", "Ken Thompson"], correct: 0 },
+        { question: "Who is the founder of Facebook (Meta)?", options: ["Bill Gates", "Jeff Bezos", "Mark Zuckerberg", "Larry Page"], correct: 2 },
+        { question: "Who created the World Wide Web?", options: ["Tim Berners-Lee", "Bill Gates", "Steve Jobs", "Mark Zuckerberg"], correct: 0 },
+        { question: "Who founded Amazon?", options: ["Elon Musk", "Jeff Bezos", "Mark Zuckerberg", "Larry Page"], correct: 1 },
+        { question: "Who founded Tesla and SpaceX?", options: ["Bill Gates", "Jeff Bezos", "Elon Musk", "Steve Jobs"], correct: 2 },
+        { question: "Who co-founded Google?", options: ["Bill Gates & Paul Allen", "Larry Page & Sergey Brin", "Steve Jobs & Wozniak", "Mark & Eduardo"], correct: 1 },
+        { question: "Who created the C programming language?", options: ["Bjarne Stroustrup", "Dennis Ritchie", "Guido van Rossum", "James Gosling"], correct: 1 },
+        { question: "Who is known as the father of computers?", options: ["Alan Turing", "Charles Babbage", "John von Neumann", "Bill Gates"], correct: 1 }
+      ]
+    },
+    general: {
+      name: "GENERAL",
+      questions: [
+        { question: "What is the capital of France?", options: ["London", "Berlin", "Paris", "Madrid"], correct: 2 },
+        { question: "Who painted the Mona Lisa?", options: ["Van Gogh", "Picasso", "Leonardo da Vinci", "Rembrandt"], correct: 2 },
+        { question: "Which planet is known as the Red Planet?", options: ["Mars", "Jupiter", "Venus", "Saturn"], correct: 0 },
+        { question: "What is the largest ocean on Earth?", options: ["Atlantic", "Indian", "Arctic", "Pacific"], correct: 3 },
+        { question: "Who wrote Romeo and Juliet?", options: ["Charles Dickens", "Jane Austen", "William Shakespeare", "Mark Twain"], correct: 2 },
+        { question: "What is the smallest country in the world?", options: ["Monaco", "San Marino", "Vatican City", "Malta"], correct: 2 },
+        { question: "Which is the longest river in the world?", options: ["Amazon", "Nile", "Yangtze", "Mississippi"], correct: 1 },
+        { question: "What is the currency of Japan?", options: ["Yuan", "Won", "Yen", "Dollar"], correct: 2 },
+        { question: "Who painted the Sistine Chapel?", options: ["Da Vinci", "Raphael", "Michelangelo", "Donatello"], correct: 2 },
+        { question: "Which country gifted the Statue of Liberty to the USA?", options: ["England", "Spain", "France", "Germany"], correct: 2 }
+      ]
+    },
+    science: {
+      name: "SCIENCE",
+      questions: [
+        { question: "What is the chemical symbol for Gold?", options: ["Go", "Gd", "Au", "Ag"], correct: 2 },
+        { question: "What is the hardest natural substance?", options: ["Iron", "Diamond", "Platinum", "Titanium"], correct: 1 },
+        { question: "Which planet is closest to the Sun?", options: ["Venus", "Earth", "Mars", "Mercury"], correct: 3 },
+        { question: "What is the speed of light?", options: ["300,000 km/s", "150,000 km/s", "1,000,000 km/s", "500,000 km/s"], correct: 0 },
+        { question: "What is H2O commonly known as?", options: ["Oxygen", "Hydrogen", "Water", "Salt"], correct: 2 },
+        { question: "What is the center of an atom called?", options: ["Proton", "Neutron", "Electron", "Nucleus"], correct: 3 },
+        { question: "Who developed the theory of relativity?", options: ["Isaac Newton", "Galileo", "Albert Einstein", "Nikola Tesla"], correct: 2 },
+        { question: "What is the boiling point of water at sea level?", options: ["90°C", "100°C", "110°C", "120°C"], correct: 1 },
+        { question: "Which gas is most abundant in Earth's atmosphere?", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"], correct: 2 },
+        { question: "What is the study of fossils called?", options: ["Biology", "Geology", "Paleontology", "Archaeology"], correct: 2 }
+      ]
+    }
+  };
+
+  let currentCategory = null;
+  let currentQuestions = [];
+  let currentIndex = 0;
+  let userAnswers = [];
+  let currentScore = 0;
+  let timerInterval = null;
+  let isAnswered = false;
+  let timerActive = true;
+
+  const categorySection = document.getElementById('categorySection');
+  const quizArea = document.getElementById('quizArea');
+  const summarySection = document.getElementById('summarySection');
+  const questionCounter = document.getElementById('questionCounter');
+  const scoreDisplay = document.getElementById('scoreDisplay');
+  const timerBar = document.getElementById('timerBar');
+  const timerText = document.getElementById('timerText');
+  const questionText = document.getElementById('questionText');
+  const optionsList = document.getElementById('optionsList');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const exitBtn = document.getElementById('exitToCategoriesBtn');
+  const progressFill = document.getElementById('progressFill');
+  const progressPercent = document.getElementById('progressPercent');
+
+  function exitToCategories() {
+    if (timerInterval) clearInterval(timerInterval);
+    currentCategory = null;
+    currentQuestions = [];
+    userAnswers = [];
+    currentIndex = 0;
+    quizArea.style.display = 'none';
+    summarySection.style.display = 'none';
+    categorySection.style.display = 'block';
+  }
+
+  function startCategory(categoryId) {
+    currentCategory = categoryId;
+    currentQuestions = [...quizData[categoryId].questions];
+    userAnswers = new Array(currentQuestions.length).fill(null);
+    currentIndex = 0;
+    isAnswered = false;
+    timerActive = true;
+    if (timerInterval) clearInterval(timerInterval);
+    categorySection.style.display = 'none';
+    quizArea.style.display = 'block';
+    summarySection.style.display = 'none';
+    updateScoreDisplay();
+    loadQuestion();
+  }
+
+  function updateScoreDisplay() {
+    let correctCount = 0;
+    userAnswers.forEach((ans, idx) => {
+      if (ans !== null && ans === currentQuestions[idx]?.correct) correctCount++;
+    });
+    currentScore = correctCount * 10;
+    scoreDisplay.textContent = `Score: ${currentScore}`;
+  }
+
+  function loadQuestion() {
+    if (!currentQuestions.length) return;
+    
+    isAnswered = false;
+    timerActive = true;
+    const question = currentQuestions[currentIndex];
+    questionCounter.textContent = `Q${currentIndex + 1}/${currentQuestions.length}`;
+    questionText.textContent = question.question;
+    
+    const progress = ((currentIndex + 1) / currentQuestions.length) * 100;
+    progressFill.style.width = `${progress}%`;
+    progressPercent.textContent = `${Math.round(progress)}%`;
+    
+    optionsList.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    question.options.forEach((option, idx) => {
+      const optionDiv = document.createElement('div');
+      optionDiv.className = 'option';
+      if (userAnswers[currentIndex] === idx) optionDiv.classList.add('selected');
+      optionDiv.innerHTML = `<div class="option-letter">${letters[idx]}</div><div class="option-text">${option}</div>`;
+      optionDiv.onclick = () => selectAnswer(idx);
+      optionsList.appendChild(optionDiv);
+    });
+    
+    resetTimer();
+    startTimer();
+    
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = userAnswers[currentIndex] === null;
+    nextBtn.textContent = currentIndex === currentQuestions.length - 1 ? "Finish" : "Next →";
+  }
+
+  function selectAnswer(selectedIdx) {
+    if (isAnswered || !timerActive) return;
+    isAnswered = true;
+    timerActive = false;
+    userAnswers[currentIndex] = selectedIdx;
+    if (timerInterval) clearInterval(timerInterval);
+    
+    const options = document.querySelectorAll('.option');
+    const correctIdx = currentQuestions[currentIndex].correct;
+    
+    updateScoreDisplay();
+    
+    options.forEach((opt, idx) => {
+      opt.classList.add('disabled');
+      if (idx === correctIdx) opt.classList.add('correct');
+      if (idx === selectedIdx && idx !== correctIdx) opt.classList.add('wrong');
+    });
+    
+    nextBtn.disabled = false;
+  }
+
+  function startTimer() {
+    let timeLeft = 15;
+    timerBar.style.width = '100%';
+    const startTime = Date.now();
+    const totalTime = 15000;
+    timerInterval = setInterval(() => {
+      if (!timerActive) return;
+      const elapsed = Date.now() - startTime;
+      const remaining = Math.max(0, totalTime - elapsed);
+      timeLeft = Math.ceil(remaining / 1000);
+      const percentage = (remaining / totalTime) * 100;
+      timerBar.style.width = `${percentage}%`;
+      timerText.textContent = `${timeLeft}s left`;
+      if (remaining <= 0 && timerActive) {
+        clearInterval(timerInterval);
+        timerActive = false;
+        isAnswered = true;
+        userAnswers[currentIndex] = null;
+        const options = document.querySelectorAll('.option');
+        const correctIdx = currentQuestions[currentIndex].correct;
+        options.forEach((opt, idx) => { opt.classList.add('disabled'); if (idx === correctIdx) opt.classList.add('correct'); });
+        timerText.textContent = "Time's up!";
+        updateScoreDisplay();
+        nextBtn.disabled = false;
+      }
+    }, 100);
+  }
+
+  function resetTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+
+  function goPrev() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      loadQuestion();
+    }
+  }
+
+  function goNext() {
+    if (userAnswers[currentIndex] !== null) {
+      if (currentIndex + 1 < currentQuestions.length) {
+        currentIndex++;
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+  }
+
+  function startConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const particles = [];
+    const colors = ['#ff00ff', '#00ffff', '#ffd700', '#00ff88', '#ff2e63'];
+    for (let i = 0; i < 200; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        size: Math.random() * 6 + 3,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedX: (Math.random() - 0.5) * 4,
+        speedY: Math.random() * 6 + 4,
+        rotation: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 12
+      });
+    }
+    let animationId;
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let active = false;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.rotation += p.rotationSpeed;
+        if (p.y < canvas.height + 100) {
+          active = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+          ctx.restore();
+        }
+      }
+      if (active) animationId = requestAnimationFrame(animate);
+      else { cancelAnimationFrame(animationId); ctx.clearRect(0, 0, canvas.width, canvas.height); }
+    }
+    animate();
+    setTimeout(() => { if (animationId) cancelAnimationFrame(animationId); ctx.clearRect(0, 0, canvas.width, canvas.height); }, 3500);
+  }
+
+  function finishQuiz() {
+    resetTimer();
+    quizArea.style.display = 'none';
+    const total = currentQuestions.length;
+    const maxScore = total * 10;
+    const percentage = Math.round((currentScore / maxScore) * 100);
+    document.getElementById('scorePercent').textContent = `${percentage}%`;
+    
+    let message = percentage >= 90 ? "🏆 LEGENDARY! Perfect Score!" : percentage >= 70 ? "🎉 VICTORY! Well Done!" : percentage >= 50 ? "👍 GOOD FIGHT! Level Up!" : "⚡ COURAGE! Try Again!";
+    document.getElementById('scoreMessage').textContent = message;
+    
+    const breakdownList = document.getElementById('breakdownList');
+    breakdownList.innerHTML = '';
+    currentQuestions.forEach((q, idx) => {
+      const userAnswer = userAnswers[idx];
+      const isCorrect = (userAnswer !== null && userAnswer === q.correct);
+      const div = document.createElement('div');
+      div.className = 'breakdown-item';
+      div.innerHTML = `<div class="breakdown-question"><strong>Q${idx + 1}:</strong> ${q.question}<div style="font-size:0.75rem; color:#888; margin-top:4px;">Your: ${userAnswer !== null ? q.options[userAnswer] : "⏰ Time's up!"} | Correct: ${q.options[q.correct]}</div></div><div class="breakdown-status ${isCorrect ? 'correct' : 'wrong'}">${isCorrect ? '✓ CORRECT' : '✗ WRONG'}</div>`;
+      breakdownList.appendChild(div);
+    });
+    summarySection.style.display = 'block';
+    if (percentage >= 70) startConfetti();
+  }
+
+  function retryCategory() {
+    currentQuestions = [...quizData[currentCategory].questions];
+    userAnswers = new Array(currentQuestions.length).fill(null);
+    currentIndex = 0;
+    isAnswered = false;
+    timerActive = true;
+    if (timerInterval) clearInterval(timerInterval);
+    summarySection.style.display = 'none';
+    quizArea.style.display = 'block';
+    updateScoreDisplay();
+    loadQuestion();
+  }
+
+  function newCategory() {
+    if (timerInterval) clearInterval(timerInterval);
+    summarySection.style.display = 'none';
+    quizArea.style.display = 'none';
+    categorySection.style.display = 'block';
+  }
+
+  document.querySelectorAll('.category-item').forEach(card => card.addEventListener('click', () => startCategory(card.dataset.category)));
+  prevBtn.addEventListener('click', goPrev);
+  nextBtn.addEventListener('click', goNext);
+  exitBtn.addEventListener('click', exitToCategories);
+  document.getElementById('retryBtn').addEventListener('click', retryCategory);
+  document.getElementById('newCategoryBtn').addEventListener('click', newCategory);
+</script>
+</body>
+</html>
